@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoLux — Drive Your Dream Today</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      prefix: 'tw-',
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            navyLight: '#1e293b',
+            gold: '#f59e0b',
+            goldLight: '#fbbf24',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="#" class="nav-logo">Auto<span>Lux</span></a>
+      <!-- Desktop Nav -->
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="#" class="nav-link-custom">Home</a>
+        <a href="#fleet" class="nav-link-custom">Fleet</a>
+        <a href="#rent" class="nav-link-custom">Rent</a>
+        <a href="#buy" class="nav-link-custom">Buy</a>
+        <a href="#about" class="nav-link-custom">About</a>
+        <a href="#contact" class="nav-link-custom">Contact</a>
+        <a href="#rent" class="btn-book ms-3">Book Now</a>
+      </div>
+      <!-- Hamburger -->
+      <button class="hamburger d-lg-none" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+      <a href="#">Home</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#rent">Rent</a>
+      <a href="#buy">Buy</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#rent" class="btn-book d-inline-block mt-3" style="color:var(--navy)!important">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content tw-py-32 tw-pt-40">
+    <div class="row align-items-center">
+      <div class="col-lg-8 col-xl-7">
+        <div class="hero-eyebrow fade-up">Premium Car Rental & Sales</div>
+        <h1 class="hero-title fade-up delay-1">Drive Your <em>Dream</em><br>Today</h1>
+        <p class="hero-subtitle fade-up delay-2">
+          Choose from our handpicked fleet of luxury, sports, and SUV vehicles.
+          Whether you rent for a day or buy for life — AutoLux delivers the ultimate experience.
+        </p>
+        <div class="d-flex flex-wrap gap-3 fade-up delay-3">
+          <a href="#rent" class="btn-primary-gold">Rent a Car</a>
+          <a href="#buy" class="btn-outline-white">Buy a Car</a>
+        </div>
+        <div class="hero-stats fade-up delay-4">
+          <div>
+            <div class="stat-num">850<span style="color:var(--gold);font-size:1.6rem">+</span></div>
+            <div class="stat-label">Vehicles Available</div>
+          </div>
+          <div>
+            <div class="stat-num">12K<span style="color:var(--gold);font-size:1.6rem">+</span></div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div>
+            <div class="stat-num">18</div>
+            <div class="stat-label">Years of Trust</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-cue">
+    <i class="bi bi-mouse" style="font-size:1.2rem"></i>
+    Scroll
+  </div>
+</section>
+
+<!-- ===================== FLEET ===================== -->
+<section id="fleet" class="section-pad">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7 fade-up">
+        <div class="section-tag">Our Fleet</div>
+        <h2 class="section-title">Choose Your <em>Perfect</em> Ride</h2>
+        <p class="tw-text-slate-400 tw-mt-4 tw-text-base tw-leading-relaxed">
+          Every vehicle is meticulously maintained, fully insured, and ready for your next journey.
+        </p>
+      </div>
+    </div>
+    <!-- Filters -->
+    <div class="filter-bar fade-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="suv">SUV</button>
+      <button class="filter-btn" data-filter="sedan">Sedan</button>
+      <button class="filter-btn" data-filter="luxury">Luxury</button>
+      <button class="filter-btn" data-filter="sports">Sports</button>
+    </div>
+    <!-- Car Grid -->
+    <div class="row g-4" id="car-grid">
+
+      <!-- Card 1 -->
+      <div class="col-md-6 col-xl-4 car-item fade-up" data-category="luxury">
+        <div class="car-card">
+          <div class="car-card-img">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75" alt="Mercedes S-Class" loading="lazy" />
+            <span class="car-badge">Luxury</span>
+          </div>
+          <div class="car-card-body">
+            <div class="car-name">Mercedes S-Class</div>
+            <div class="car-year">2024 · W223</div>
+            <div class="car-divider"></div>
+            <div class="car-specs">
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> Automatic</span>
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Petrol</span>
+              <span class="car-spec"><i class="bi bi-people"></i> 5 Seats</span>
+              <span class="car-spec"><i class="bi bi-speedometer2"></i> 496 hp</span>
+            </div>
+            <div class="car-pricing">
+              <div class="price-rent">
+                <small>From</small>
+                <strong>$189 <span>/day</span></strong>
+              </div>
+              <button class="btn-rent" onclick="openRentModal('Mercedes S-Class', 189)">Rent Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6 col-xl-4 car-item fade-up delay-1" data-category="suv">
+        <div class="car-card">
+          <div class="car-card-img">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=75" alt="Range Rover Sport" loading="lazy" />
+            <span class="car-badge">SUV</span>
+          </div>
+          <div class="car-card-body">
+            <div class="car-name">Range Rover Sport</div>
+            <div class="car-year">2024 · L461</div>
+            <div class="car-divider"></div>
+            <div class="car-specs">
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> Automatic</span>
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Hybrid</span>
+              <span class="car-spec"><i class="bi bi-people"></i> 7 Seats</span>
+              <span class="car-spec"><i class="bi bi-speedometer2"></i> 395 hp</span>
+            </div>
+            <div class="car-pricing">
+              <div class="price-rent">
+                <small>From</small>
+                <strong>$215 <span>/day</span></strong>
+              </div>
+              <button class="btn-rent" onclick="openRentModal('Range Rover Sport', 215)">Rent Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-6 col-xl-4 car-item fade-up delay-2" data-category="sports">
+        <div class="car-card">
+          <div class="car-card-img">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=75" alt="Porsche 911" loading="lazy" />
+            <span class="car-badge">Sports</span>
+          </div>
+          <div class="car-card-body">
+            <div class="car-name">Porsche 911 GT3</div>
+            <div class="car-year">2024 · 992.2</div>
+            <div class="car-divider"></div>
+            <div class="car-specs">
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> PDK</span>
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Petrol</span>
+              <span class="car-spec"><i class="bi bi-people"></i> 2 Seats</span>
+              <span class="car-spec"><i class="bi bi-speedometer2"></i> 510 hp</span>
+            </div>
+            <div class="car-pricing">
+              <div class="price-rent">
+                <small>From</small>
+                <strong>$349 <span>/day</span></strong>
+              </div>
+              <button class="btn-rent" onclick="openRentModal('Porsche 911 GT3', 349)">Rent Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-6 col-xl-4 car-item fade-up" data-category="sedan">
+        <div class="car-card">
+          <div class="car-card-img">
+            <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=75" alt="BMW 7 Series" loading="lazy" />
+            <span class="car-badge">Sedan</span>
+          </div>
+          <div class="car-card-body">
+            <div class="car-name">BMW 7 Series</div>
+            <div class="car-year">2024 · G70</div>
+            <div class="car-divider"></div>
+            <div class="car-specs">
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> Automatic</span>
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Hybrid</span>
+              <span class="car-spec"><i class="bi bi-people"></i> 5 Seats</span>
+              <span class="car-spec"><i class="bi bi-speedometer2"></i> 544 hp</span>
+            </div>
+            <div class="car-pricing">
+              <div class="price-rent">
+                <small>From</small>
+                <strong>$165 <span>/day</span></strong>
+              </div>
+              <button class="btn-rent" onclick="openRentModal('BMW 7 Series', 165)">Rent Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-md-6 col-xl-4 car-item fade-up delay-1" data-category="luxury">
+        <div class="car-card">
+          <div class="car-card-img">
+            <img src="https://images.unsplash.com/photo-1622200270069-f6d3ac53f95d?w=600&q=75" alt="Rolls Royce Ghost" loading="lazy" />
+            <span class="car-badge">Luxury</span>
+          </div>
+          <div class="car-card-body">
+            <div class="car-name">Rolls-Royce Ghost</div>
+            <div class="car-year">2024 · Series II</div>
+            <div class="car-divider"></div>
+            <div class="car-specs">
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> Automatic</span>
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Petrol</span>
+              <span class="car-spec"><i class="bi bi-people"></i> 5 Seats</span>
+              <span class="car-spec"><i class="bi bi-speedometer2"></i> 563 hp</span>
+            </div>
+            <div class="car-pricing">
+              <div class="price-rent">
+                <small>From</small>
+                <strong>$580 <span>/day</span></strong>
+              </div>
+              <button class="btn-rent" onclick="openRentModal('Rolls-Royce Ghost', 580)">Rent Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-md-6 col-xl-4 car-item fade-up delay-2" data-category="suv">
+        <div class="car-card">
+          <div class="car-card-img">
+            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=75" alt="Lamborghini Urus" loading="lazy" />
+            <span class="car-badge">SUV</span>
+          </div>
+          <div class="car-card-body">
+            <div class="car-name">Lamborghini Urus</div>
+            <div class="car-year">2024 · S</div>
+            <div class="car-divider"></div>
+            <div class="car-specs">
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> Automatic</span>
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Petrol</span>
+              <span class="car-spec"><i class="bi bi-people"></i> 5 Seats</span>
+              <span class="car-spec"><i class="bi bi-speedometer2"></i> 666 hp</span>
+            </div>
+            <div class="car-pricing">
+              <div class="price-rent">
+                <small>From</small>
+                <strong>$490 <span>/day</span></strong>
+              </div>
+              <button class="btn-rent" onclick="openRentModal('Lamborghini Urus', 490)">Rent Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /car-grid -->
+
+    <div class="text-center mt-5 fade-up">
+      <p class="tw-text-slate-400 tw-text-sm mb-3">Showing 6 of 850+ vehicles</p>
+      <a href="#rent" class="btn-outline-white">View Full Inventory</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RENTAL FORM ===================== -->
+<section id="rent" class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 fade-up">
+        <div class="section-tag">Book a Rental</div>
+        <h2 class="section-title">Reserve Your <em>Vehicle</em></h2>
+        <p class="tw-text-slate-400 tw-mt-4 tw-leading-relaxed">
+          Use our quick booking form to check availability, get an instant price estimate,
+          and reserve your car in minutes. Free cancellation up to 48 hours before pickup.
+        </p>
+        <div class="d-flex flex-column gap-3 mt-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="contact-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:600">Free Cancellation</div>
+              <div style="font-size:0.78rem;color:var(--gray-400)">Cancel up to 48h before pickup</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="contact-icon"><i class="bi bi-car-front"></i></div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:600">Delivered to You</div>
+              <div style="font-size:0.78rem;color:var(--gray-400)">Airport, hotel or home delivery</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="contact-icon"><i class="bi bi-headset"></i></div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:600">24/7 Road Assistance</div>
+              <div style="font-size:0.78rem;color:var(--gray-400)">Support wherever you are</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-up delay-2">
+        <div class="rental-form-card">
+          <h4 class="display-font mb-4" style="font-size:1.6rem">Check Availability</h4>
+          <form id="rental-form" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-custom">Pickup Date</label>
+                <input type="date" class="form-control-custom" id="pickup-date" />
+                <div class="form-error" id="pickup-date-err">Please select a pickup date.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Return Date</label>
+                <input type="date" class="form-control-custom" id="return-date" />
+                <div class="form-error" id="return-date-err">Please select a valid return date.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Car Category</label>
+                <select class="form-control-custom" id="rent-category">
+                  <option value="">Select category</option>
+                  <option value="economy">Economy — from $45/day</option>
+                  <option value="sedan">Sedan — from $85/day</option>
+                  <option value="suv">SUV — from $120/day</option>
+                  <option value="luxury">Luxury — from $189/day</option>
+                  <option value="sports">Sports — from $250/day</option>
+                </select>
+                <div class="form-error" id="rent-category-err">Please choose a category.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Pickup Location</label>
+                <select class="form-control-custom" id="rent-location">
+                  <option value="">Select location</option>
+                  <option>JFK International Airport</option>
+                  <option>LAX Airport</option>
+                  <option>Miami Downtown</option>
+                  <option>Las Vegas Strip</option>
+                  <option>Chicago O'Hare</option>
+                  <option>Home / Hotel Delivery</option>
+                </select>
+                <div class="form-error" id="rent-location-err">Please select a pickup location.</div>
+              </div>
+              <div class="col-12">
+                <div id="price-estimate">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div style="font-size:0.75rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px">Estimated Total</div>
+                      <div id="estimate-text" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold)"></div>
+                    </div>
+                    <div style="text-align:right">
+                      <div id="estimate-days" style="font-size:0.85rem;color:var(--gray-400)"></div>
+                      <div style="font-size:0.72rem;color:var(--gray-400);margin-top:4px">*Taxes & fees not included</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn-primary-gold w-100" style="text-align:center;display:block;border:none">
+                  <i class="bi bi-search me-2"></i>Check Availability
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SALES SECTION ===================== -->
+<section id="buy" class="section-pad">
+  <div class="container">
+    <div class="row mb-5 fade-up">
+      <div class="col-lg-6">
+        <div class="section-tag">Cars for Sale</div>
+        <h2 class="section-title">Own a <em>Masterpiece</em></h2>
+        <p class="tw-text-slate-400 tw-mt-4">Premium pre-owned and new vehicles with full inspection, warranty, and financing options available.</p>
+      </div>
+      <div class="col-lg-6 d-flex align-items-end justify-content-lg-end mt-4 mt-lg-0">
+        <a href="#contact" class="btn-outline-white">Talk to a Specialist</a>
+      </div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-xl-4 fade-up">
+        <div class="sale-card">
+          <div class="sale-card-img">
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=75" alt="Bentley Continental GT" loading="lazy" />
+            <span class="sale-badge">Featured</span>
+          </div>
+          <div class="sale-card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div class="car-name">Bentley Continental GT</div>
+            </div>
+            <div class="car-year mb-3">2023 · 3,200 miles · W12</div>
+            <div class="car-specs mb-3">
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Petrol</span>
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> Automatic</span>
+              <span class="car-spec"><i class="bi bi-shield-check"></i> Certified</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="sale-price">$248,500</div>
+              <div class="d-flex gap-2">
+                <button class="btn-rent" onclick="openDetailsModal('Bentley Continental GT', '2023', '3,200 miles', '$248,500', 'W12 twin-turbo, 626hp, Naim Audio, panoramic roof, full leather interior.')">Details</button>
+                <a href="#contact" class="btn-primary-gold" style="padding:10px 18px;font-size:0.82rem">Contact</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-4 fade-up delay-1">
+        <div class="sale-card">
+          <div class="sale-card-img">
+            <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=600&q=75" alt="Ferrari 488 GTB" loading="lazy" />
+            <span class="sale-badge">Hot Deal</span>
+          </div>
+          <div class="sale-card-body">
+            <div class="car-name">Ferrari 488 GTB</div>
+            <div class="car-year mb-3">2021 · 8,900 miles · V8</div>
+            <div class="car-specs mb-3">
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Petrol</span>
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> F1 DCT</span>
+              <span class="car-spec"><i class="bi bi-palette"></i> Rosso Corsa</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="sale-price">$315,000</div>
+              <div class="d-flex gap-2">
+                <button class="btn-rent" onclick="openDetailsModal('Ferrari 488 GTB', '2021', '8,900 miles', '$315,000', 'V8 twin-turbo 661hp, F1 DCT, carbon ceramic brakes, full service history.')">Details</button>
+                <a href="#contact" class="btn-primary-gold" style="padding:10px 18px;font-size:0.82rem">Contact</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-4 fade-up delay-2">
+        <div class="sale-card">
+          <div class="sale-card-img">
+            <img src="https://images.unsplash.com/photo-1618843479619-f3d0d81e4d10?w=600&q=75" alt="Aston Martin DB11" loading="lazy" />
+            <span class="sale-badge">New Arrival</span>
+          </div>
+          <div class="sale-card-body">
+            <div class="car-name">Aston Martin DB11</div>
+            <div class="car-year mb-3">2024 · 500 miles · V12</div>
+            <div class="car-specs mb-3">
+              <span class="car-spec"><i class="bi bi-fuel-pump"></i> Petrol</span>
+              <span class="car-spec"><i class="bi bi-lightning-charge"></i> Automatic</span>
+              <span class="car-spec"><i class="bi bi-star"></i> New</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="sale-price">$292,000</div>
+              <div class="d-flex gap-2">
+                <button class="btn-rent" onclick="openDetailsModal('Aston Martin DB11', '2024', '500 miles', '$292,000', 'V12 twin-turbo 630hp, Bridgford leather, Bang & Olufsen, adaptive damping.')">Details</button>
+                <a href="#contact" class="btn-primary-gold" style="padding:10px 18px;font-size:0.82rem">Contact</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 fade-up">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700&q=80" alt="AutoLux showroom" loading="lazy" />
+          <div class="about-img-badge">
+            <div class="num">18</div>
+            <div class="lbl">Years of Excellence</div>
+          </div>
+          <div class="about-img-accent"></div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-up delay-2">
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-title">Excellence in Every <em>Journey</em></h2>
+        <p class="tw-text-slate-400 tw-mt-4 tw-leading-relaxed">
+          Founded in 2006, AutoLux began with a simple vision: give every driver access to extraordinary vehicles.
+          What started as a boutique rental service in Miami has grown into a nationwide network serving over
+          12,000 clients — from weekend adventurers to discerning collectors.
+        </p>
+        <p class="tw-text-slate-400 tw-mt-3 tw-leading-relaxed">
+          We curate every vehicle in our fleet personally, partnering only with the world's most prestigious
+          manufacturers. Whether you rent or buy, you leave with more than a car — you leave with an experience.
+        </p>
+        <div class="row g-3 mt-4">
+          <div class="col-6 col-md-3 fade-up delay-1">
+            <div class="trust-badge">
+              <i class="bi bi-patch-check-fill"></i>
+              <h6>Licensed</h6>
+              <p>Fully licensed in all 50 states</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 fade-up delay-2">
+            <div class="trust-badge">
+              <i class="bi bi-shield-fill-check"></i>
+              <h6>Insured</h6>
+              <p>Comprehensive coverage included</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 fade-up delay-3">
+            <div class="trust-badge">
+              <i class="bi bi-headset"></i>
+              <h6>24/7 Support</h6>
+              <p>Always here when you need us</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 fade-up delay-4">
+            <div class="trust-badge">
+              <i class="bi bi-star-fill"></i>
+              <h6>Top Rated</h6>
+              <p>4.9★ from 3,200+ reviews</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <div class="section-tag" style="justify-content:center">
+        <span style="width:40px;height:1px;background:var(--gold);display:inline-block"></span>
+        Testimonials
+        <span style="width:40px;height:1px;background:var(--gold);display:inline-block"></span>
+      </div>
+      <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+    </div>
+    <div class="fade-up">
+      <div style="overflow:hidden">
+        <div class="testimonial-track" id="testimonial-track">
+          <!-- Slide 1 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <div class="testimonial-text">"Renting the Rolls-Royce Ghost for our anniversary was the best decision we ever made. The delivery was on time, the car was immaculate, and the service was absolutely world-class."</div>
+              <div class="testimonial-author">
+                <img src="https://i.pravatar.cc/100?img=11" alt="Sarah M." class="author-avatar" />
+                <div>
+                  <div class="author-name">Sarah Mitchell</div>
+                  <div class="author-title">Marketing Director, New York</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <div class="testimonial-text">"I purchased a pre-owned Ferrari through AutoLux and the entire process was seamless. The inspection report was thorough, the price was fair, and the team made everything effortless."</div>
+              <div class="testimonial-author">
+                <img src="https://i.pravatar.cc/100?img=52" alt="James T." class="author-avatar" />
+                <div>
+                  <div class="author-name">James Thornton</div>
+                  <div class="author-title">Entrepreneur, Los Angeles</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <div class="testimonial-text">"Used AutoLux for a corporate event — six luxury SUVs, all perfect. The drivers were professional, the vehicles pristine. Our clients were absolutely impressed. Will use again and again."</div>
+              <div class="testimonial-author">
+                <img src="https://i.pravatar.cc/100?img=25" alt="Linda K." class="author-avatar" />
+                <div>
+                  <div class="author-name">Linda Kaufman</div>
+                  <div class="author-title">Events Manager, Chicago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 4 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <div class="testimonial-text">"I was nervous about renting a Porsche 911 for the weekend, but AutoLux made me feel completely confident. Clear instructions, 24/7 support, and one of the best drives of my life."</div>
+              <div class="testimonial-author">
+                <img src="https://i.pravatar.cc/100?img=33" alt="Marco R." class="author-avatar" />
+                <div>
+                  <div class="author-name">Marco Reyes</div>
+                  <div class="author-title">Software Engineer, Austin</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-dots" id="carousel-dots">
+        <button class="dot active" onclick="goToSlide(0)"></button>
+        <button class="dot" onclick="goToSlide(1)"></button>
+        <button class="dot" onclick="goToSlide(2)"></button>
+        <button class="dot" onclick="goToSlide(3)"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5 fade-up">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Let's <em>Talk</em></h2>
+        <p class="tw-text-slate-400 tw-mt-4 tw-leading-relaxed">
+          Have a question about renting, buying, or just want to learn more? Our expert team is ready to help.
+        </p>
+        <div class="mt-5">
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <h6>Phone</h6>
+              <p>+1 (800) 288-5893</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <h6>Email</h6>
+              <p>hello@autolux.com</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <h6>Address</h6>
+              <p>1250 Brickell Ave, Suite 400<br>Miami, FL 33131</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <h6>Hours</h6>
+              <p>Mon–Sat: 8am–8pm · Sun: 10am–5pm</p>
+            </div>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.2!2d-80.1918!3d25.7617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b682a7a77e85%3A0x4c0b7f87a0eae3e0!2sBrickell%20Ave%2C%20Miami%2C%20FL!5e0!3m2!1sen!2sus!4v1700000000000"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-7 fade-up delay-2">
+        <div class="rental-form-card">
+          <h4 class="display-font mb-4" style="font-size:1.6rem">Send a Message</h4>
+          <form id="contact-form" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-custom">Full Name</label>
+                <input type="text" class="form-control-custom" id="contact-name" placeholder="John Doe" />
+                <div class="form-error" id="name-err">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Email Address</label>
+                <input type="email" class="form-control-custom" id="contact-email" placeholder="john@example.com" />
+                <div class="form-error" id="email-err">Please enter a valid email.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Phone Number</label>
+                <input type="tel" class="form-control-custom" id="contact-phone" placeholder="+1 (555) 000-0000" />
+                <div class="form-error" id="phone-err">Please enter a valid phone number.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Subject</label>
+                <select class="form-control-custom" id="contact-subject">
+                  <option value="">Select subject</option>
+                  <option>Car Rental Inquiry</option>
+                  <option>Vehicle Purchase</option>
+                  <option>Fleet Services</option>
+                  <option>General Question</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">Message</label>
+                <textarea class="form-control-custom" id="contact-message" rows="5" placeholder="Tell us how we can help you..."></textarea>
+                <div class="form-error" id="msg-err">Please enter a message.</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-primary-gold w-100" style="text-align:center;display:block;border:none">
+                  <i class="bi bi-send me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="row g-5 mb-4">
+      <div class="col-lg-4">
+        <a href="#" class="footer-logo">Auto<span>Lux</span></a>
+        <p class="footer-tagline">Premium Car Rental & Sales since 2006</p>
+        <p class="tw-text-slate-500 tw-text-sm tw-mt-3 tw-leading-relaxed">
+          Elevating the driving experience for over 18 years.
+          From weekend rentals to lifetime ownership — AutoLux is your partner on every road.
+        </p>
+        <div class="mt-4">
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Explore</div>
+        <a href="#" class="footer-link">Home</a>
+        <a href="#fleet" class="footer-link">Our Fleet</a>
+        <a href="#rent" class="footer-link">Rent a Car</a>
+        <a href="#buy" class="footer-link">Buy a Car</a>
+        <a href="#about" class="footer-link">About Us</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Services</div>
+        <a href="#" class="footer-link">Long-Term Rental</a>
+        <a href="#" class="footer-link">Corporate Fleet</a>
+        <a href="#" class="footer-link">Wedding Cars</a>
+        <a href="#" class="footer-link">Airport Pickup</a>
+        <a href="#" class="footer-link">Chauffeur Service</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Legal</div>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Use</a>
+        <a href="#" class="footer-link">Rental Agreement</a>
+        <a href="#" class="footer-link">Refund Policy</a>
+        <a href="#" class="footer-link">Cookie Policy</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <a href="tel:+18002885893" class="footer-link"><i class="bi bi-telephone me-2"></i>+1 800 288 5893</a>
+        <a href="mailto:hello@autolux.com" class="footer-link"><i class="bi bi-envelope me-2"></i>hello@autolux.com</a>
+        <a href="#" class="footer-link"><i class="bi bi-geo-alt me-2"></i>Miami, FL</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 AutoLux Inc. All rights reserved.</p>
+      <p>Designed with <i class="bi bi-heart-fill" style="color:var(--gold)"></i> for driving enthusiasts</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== RENT MODAL ===================== -->
+<div class="modal fade" id="rentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title display-font" style="font-size:1.5rem">Quick Booking</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-3">
+        <p class="tw-text-slate-400 tw-text-sm mb-3">You're booking: <strong id="modal-car-name" style="color:var(--gold)"></strong></p>
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label-custom">Pickup Date</label>
+            <input type="date" class="form-control-custom" id="modal-pickup" />
+          </div>
+          <div class="col-6">
+            <label class="form-label-custom">Return Date</label>
+            <input type="date" class="form-control-custom" id="modal-return" />
+          </div>
+          <div class="col-12">
+            <label class="form-label-custom">Location</label>
+            <select class="form-control-custom" id="modal-location">
+              <option>JFK International Airport</option>
+              <option>LAX Airport</option>
+              <option>Miami Downtown</option>
+              <option>Las Vegas Strip</option>
+              <option>Home / Hotel Delivery</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <div id="modal-estimate" style="display:none" class="p-3" style="background:rgba(245,158,11,0.1);border-radius:10px;border:1px solid rgba(245,158,11,0.2)">
+              <span style="font-size:0.75rem;color:var(--gray-400)">Estimated Total: </span>
+              <strong id="modal-est-text" style="color:var(--gold);font-size:1.1rem"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn-outline-white" data-bs-dismiss="modal" style="padding:10px 22px">Cancel</button>
+        <button type="button" class="btn-primary-gold" onclick="confirmBooking()" style="padding:10px 28px;border:none">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DETAILS MODAL ===================== -->
+<div class="modal fade" id="detailsModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title display-font" id="details-modal-title" style="font-size:1.5rem"></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-6">
+            <div style="font-size:0.72rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px">Year</div>
+            <div id="det-year" style="font-weight:600"></div>
+          </div>
+          <div class="col-6">
+            <div style="font-size:0.72px;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;font-size:0.72rem">Mileage</div>
+            <div id="det-miles" style="font-weight:600"></div>
+          </div>
+          <div class="col-12">
+            <div style="font-size:0.72rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px">Price</div>
+            <div id="det-price" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold)"></div>
+          </div>
+          <div class="col-12">
+            <div style="font-size:0.72rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Details</div>
+            <div id="det-desc" style="font-size:0.9rem;color:rgba(255,255,255,0.8);line-height:1.6"></div>
+          </div>
+        </div>
+        <div class="mt-4 p-3" style="background:rgba(245,158,11,0.08);border-radius:10px;border:1px solid rgba(245,158,11,0.2)">
+          <div style="font-size:0.8rem;color:var(--gray-400)"><i class="bi bi-shield-check me-2" style="color:var(--gold)"></i>Includes full inspection report, warranty details, and financing options.</div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn-outline-white" data-bs-dismiss="modal" style="padding:10px 22px">Close</button>
+        <a href="#contact" class="btn-primary-gold" data-bs-dismiss="modal" style="padding:10px 28px">Contact Seller</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast">
+  <i class="bi bi-check-circle-fill"></i>
+  <p id="toast-msg">Message sent successfully!</p>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
