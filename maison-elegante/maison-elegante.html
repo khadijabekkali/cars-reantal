@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Élégante — Café & Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">MAISON ÉLÉGANTE</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><i class="fas fa-check"></i><span id="toast-msg">Added to cart</span></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- DARK MODE -->
+<button id="darkmode-btn" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+
+<!-- STICKY RESERVATION -->
+<button id="sticky-res" onclick="scrollTo('#reservation')" data-i18n="nav.reserve">Reserve</button>
+
+<!-- SEARCH MODAL -->
+<div id="search-modal" role="dialog" aria-modal="true">
+  <button class="search-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+  <div class="search-inner">
+    <span class="search-label" data-i18n="search.label">Search our menu</span>
+    <input type="text" class="search-input" placeholder="Cappuccino, Croissant..." autofocus data-i18n-placeholder="search.placeholder">
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="success-popup">
+  <div class="success-card">
+    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="success-title" data-i18n="reservation.success.title">Reservation Confirmed!</div>
+    <p class="success-text" data-i18n="reservation.success.text">We look forward to welcoming you. A confirmation has been sent to your email.</p>
+    <button class="btn-primary-luxury mt-4" onclick="closePopup()" style="font-size:0.7rem">OK</button>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title" data-i18n="cart.title">YOUR ORDER</div>
+    <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:30px" data-i18n="cart.empty">Your cart is empty.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label" data-i18n="cart.total">Total</span>
+      <span class="cart-total-value" id="cart-total">$0.00</span>
+    </div>
+    <button class="btn-primary-luxury w-100" style="text-align:center;display:block" data-i18n="cart.checkout">CHECKOUT</button>
+  </div>
+</div>
+<div class="mobile-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-menu-header">
+    <span class="mobile-menu-logo">MAISON ÉLÉGANTE</span>
+    <button class="mobile-menu-close" onclick="closeMobileMenu()" aria-label="Close menu">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <nav class="mobile-menu-nav">
+    <a href="#home"        class="nav-link-custom" data-i18n="nav.home"         onclick="closeMobileMenu()"><i class="fas fa-home"></i>Home</a>
+    <a href="#about"       class="nav-link-custom" data-i18n="nav.about"        onclick="closeMobileMenu()"><i class="fas fa-leaf"></i>About</a>
+    <a href="#chef"        class="nav-link-custom" data-i18n="nav.chef"         onclick="closeMobileMenu()"><i class="fas fa-hat-chef"></i>Chef</a>
+    <a href="#menu"        class="nav-link-custom" data-i18n="nav.menu"         onclick="closeMobileMenu()"><i class="fas fa-utensils"></i>Menu</a>
+    <a href="#reservation" class="nav-link-custom" data-i18n="nav.reservations" onclick="closeMobileMenu()"><i class="fas fa-calendar-alt"></i>Reservations</a>
+    <a href="#gallery"     class="nav-link-custom" data-i18n="nav.gallery"      onclick="closeMobileMenu()"><i class="fas fa-images"></i>Gallery</a>
+    <a href="#contact"     class="nav-link-custom" data-i18n="nav.contact"      onclick="closeMobileMenu()"><i class="fas fa-envelope"></i>Contact</a>
+  </nav>
+  <div class="mobile-menu-footer">
+    <div class="mobile-lang-label">Language</div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="lang-switcher" onclick="setLang('en');closeMobileMenu()">EN</button>
+      <button class="lang-switcher" onclick="setLang('fr');closeMobileMenu()">FR</button>
+      <button class="lang-switcher" onclick="setLang('ar');closeMobileMenu()">AR</button>
+    </div>
+    <div class="mobile-social">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+<div class="mobile-overlay" id="menu-overlay" onclick="closeMobileMenu()"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" aria-label="Main navigation">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- Brand / Logo -->
+      <a href="#home" class="text-decoration-none" style="flex-shrink:0">
+        <div class="navbar-brand-text">MAISON ÉLÉGANTE</div>
+        <div class="navbar-brand-sub">Café & Restaurant</div>
+      </a>
+
+      <!-- Desktop nav links (hidden ≤991px via CSS) -->
+      <ul class="navbar-nav-desktop" id="navbar-nav-desktop">
+        <li><a href="#home"        class="nav-link-custom" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about"       class="nav-link-custom" data-i18n="nav.about">About</a></li>
+        <li><a href="#chef"        class="nav-link-custom" data-i18n="nav.chef">Chef</a></li>
+        <li><a href="#menu"        class="nav-link-custom" data-i18n="nav.menu">Menu</a></li>
+        <li><a href="#reservation" class="nav-link-custom" data-i18n="nav.reservations">Reservations</a></li>
+        <li><a href="#gallery"     class="nav-link-custom" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#contact"     class="nav-link-custom" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <!-- Right cluster: lang + icons + hamburger -->
+      <div class="navbar-right">
+        <!-- Language switchers (hidden ≤991px, shown in mobile drawer instead) -->
+        <div class="lang-group">
+          <button class="lang-switcher" onclick="setLang('en')">EN</button>
+          <button class="lang-switcher" onclick="setLang('fr')">FR</button>
+          <button class="lang-switcher" onclick="setLang('ar')">AR</button>
+        </div>
+
+        <!-- Search -->
+        <button class="nav-icon-btn" onclick="openSearch()" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+
+        <!-- Cart -->
+        <button class="nav-icon-btn" onclick="toggleCart()" aria-label="Cart" style="position:relative">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cart-count" style="display:none">0</span>
+        </button>
+
+        <!-- Hamburger (shown ≤991px) -->
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag" data-i18n="hero.tag">Fine Dining & Artisan Coffee</span>
+      <h1 class="hero-title" data-i18n-html="hero.title">MAISON<br><span>ÉLÉGANTE</span></h1>
+      <div class="hero-divider">
+        <div class="hero-divider-line"></div>
+        <div class="hero-divider-diamond"></div>
+        <div class="hero-divider-line"></div>
+      </div>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">Where every moment becomes a memory</p>
+      <div class="hero-btns">
+        <a href="#reservation" class="btn-primary-luxury" data-i18n="hero.cta1">Reserve a Table</a>
+        <a href="#menu" class="btn-outline-luxury" data-i18n="hero.cta2">Explore Menu</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span data-i18n="hero.scroll">SCROLL</span>
+      <div class="scroll-mouse"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="about-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Our Restaurant">
+          <div class="about-img-badge" data-i18n="about.badge">Est. 2018</div>
+          <div class="about-img-accent"></div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+        <span class="section-tag" data-i18n="about.tag">Our Story</span>
+        <h2 class="section-title" data-i18n="about.title">A Legacy of Taste & Elegance</h2>
+        <div class="section-divider">
+          <div class="section-divider-line"></div>
+          <span class="section-divider-ornament">✦</span>
+          <div class="section-divider-line"></div>
+        </div>
+        <p class="about-text mb-3" data-i18n="about.text1">
+          Born from a passion for exceptional food and warm hospitality, Maison Élégante has been a sanctuary for those who seek more than just a meal — a complete sensory experience.
+        </p>
+        <p class="about-text" data-i18n="about.text2">
+          Our chef, trained in Paris and Marrakech, blends French culinary finesse with the bold warmth of Moroccan tradition, creating dishes that tell a story with every bite.
+        </p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-count="12">0</span>
+            <span class="stat-label" data-i18n="about.stat1">Years of Excellence</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="48">0</span>
+            <span class="stat-label" data-i18n="about.stat2">Signature Dishes</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="98">0</span>
+            <span class="stat-label" data-i18n="about.stat3">% Satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE STRIP -->
+<div id="experience-strip" aria-hidden="true">
+  <div class="strip-track" id="strip-track">
+    <div class="strip-item"><i class="fas fa-star"></i><span>Award-Winning Cuisine</span></div>
+    <div class="strip-item"><i class="fas fa-leaf"></i><span>Farm to Table</span></div>
+    <div class="strip-item"><i class="fas fa-wine-glass-alt"></i><span>Curated Wine List</span></div>
+    <div class="strip-item"><i class="fas fa-utensils"></i><span>Chef's Table Available</span></div>
+    <div class="strip-item"><i class="fas fa-star"></i><span>Open 7 Days a Week</span></div>
+    <div class="strip-item"><i class="fas fa-fire"></i><span>Live Cooking Events</span></div>
+    <div class="strip-item"><i class="fas fa-heart"></i><span>Made With Love</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="strip-item"><i class="fas fa-star"></i><span>Award-Winning Cuisine</span></div>
+    <div class="strip-item"><i class="fas fa-leaf"></i><span>Farm to Table</span></div>
+    <div class="strip-item"><i class="fas fa-wine-glass-alt"></i><span>Curated Wine List</span></div>
+    <div class="strip-item"><i class="fas fa-utensils"></i><span>Chef's Table Available</span></div>
+    <div class="strip-item"><i class="fas fa-star"></i><span>Open 7 Days a Week</span></div>
+    <div class="strip-item"><i class="fas fa-fire"></i><span>Live Cooking Events</span></div>
+    <div class="strip-item"><i class="fas fa-heart"></i><span>Made With Love</span></div>
+  </div>
+</div>
+
+<!-- CHEF -->
+<section id="chef">
+  <div class="chef-parallax-bg" id="chef-bg"></div>
+  <div class="chef-overlay"></div>
+  <div class="chef-content">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5" data-aos="fade-right">
+          <div class="chef-img-frame">
+            <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&q=80" alt="Chef Portrait">
+            <div class="chef-img-border"></div>
+          </div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+          <span class="section-tag" data-i18n="chef.tag">Meet The Chef</span>
+          <h2 class="section-title" data-i18n="chef.title">Chef Karim El Fassi</h2>
+          <div class="section-divider">
+            <div class="section-divider-line"></div>
+            <span class="section-divider-ornament">✦</span>
+            <div class="section-divider-line"></div>
+          </div>
+          <blockquote class="chef-quote" data-i18n="chef.quote">
+            "Cooking is not merely sustenance — it is memory, identity, and the most intimate form of love one can offer a stranger."
+          </blockquote>
+          <div class="chef-name" data-i18n="chef.name">Karim El Fassi</div>
+          <div class="chef-role" data-i18n="chef.role">Executive Chef & Co-Founder</div>
+          <div class="chef-awards">
+            <div class="chef-award"><i class="fas fa-award"></i><span data-i18n="chef.award1">Michelin Recognized · 2022</span></div>
+            <div class="chef-award"><i class="fas fa-graduation-cap"></i><span data-i18n="chef.award2">Le Cordon Bleu, Paris</span></div>
+            <div class="chef-award"><i class="fas fa-globe-africa"></i><span data-i18n="chef.award3">Best Chef Morocco · 2023</span></div>
+          </div>
+          <!-- Timeline -->
+          <div class="timeline mt-4">
+            <div class="timeline-item">
+              <div class="timeline-year">2012</div>
+              <div class="timeline-text" data-i18n="chef.timeline1">Graduated with distinction from Le Cordon Bleu, Paris.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2016</div>
+              <div class="timeline-text" data-i18n="chef.timeline2">Head Chef at La Maison Arabe, Marrakech — two consecutive best-restaurant awards.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2018</div>
+              <div class="timeline-text" data-i18n="chef.timeline3">Founded Maison Élégante in Fès, blending heritage with haute cuisine.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag" data-i18n="menu.tag">Curated Selection</span>
+      <h2 class="section-title" data-i18n="menu.title">Our Menu</h2>
+      <div class="section-divider justify-content-center">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-ornament">✦</span>
+        <div class="section-divider-line"></div>
+      </div>
+      <div class="menu-filters justify-content-center" data-aos="fade-up" data-aos-delay="100">
+        <button class="filter-btn active" data-filter="all" data-i18n="menu.all">All</button>
+        <button class="filter-btn" data-filter="breakfast" data-i18n="menu.breakfast">Breakfast</button>
+        <button class="filter-btn" data-filter="coffee" data-i18n="menu.coffee">Coffee</button>
+        <button class="filter-btn" data-filter="mains" data-i18n="menu.mains">Main Courses</button>
+        <button class="filter-btn" data-filter="desserts" data-i18n="menu.desserts">Desserts</button>
+        <button class="filter-btn" data-filter="drinks" data-i18n="menu.drinks">Drinks</button>
+      </div>
+    </div>
+    <div class="row g-4" id="menu-grid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag" data-i18n="specials.tag">Limited Time</span>
+      <h2 class="section-title" data-i18n="specials.title">Special Offers</h2>
+      <div class="section-divider justify-content-center">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-ornament">✦</span>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="special-card">
+          <div class="special-card-bg" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80')"></div>
+          <div class="special-card-overlay"></div>
+          <div class="special-card-glass">
+            <span class="special-badge" data-i18n="specials.badge1">Morning Deal</span>
+            <div class="special-title" data-i18n="specials.title1">Breakfast for Two</div>
+            <div class="special-price">$24 <small style="font-size:0.8rem;color:var(--text-muted);text-decoration:line-through">$36</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="special-card">
+          <div class="special-card-bg" style="background-image:url('https://images.unsplash.com/photo-1611564494260-6f21b80af7ea?w=600&q=80')"></div>
+          <div class="special-card-overlay"></div>
+          <div class="special-card-glass">
+            <span class="special-badge" data-i18n="specials.badge2">Coffee Hour</span>
+            <div class="special-title" data-i18n="specials.title2">Premium Coffee Bundle</div>
+            <div class="special-price">$18 <small style="font-size:0.8rem;color:var(--text-muted);text-decoration:line-through">$28</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="special-card">
+          <div class="special-card-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80')"></div>
+          <div class="special-card-overlay"></div>
+          <div class="special-card-glass">
+            <span class="special-badge" data-i18n="specials.badge3">Weekend</span>
+            <div class="special-title" data-i18n="specials.title3">Chef's Tasting Menu</div>
+            <div class="special-price">$65 <small style="font-size:0.8rem;color:var(--text-muted);text-decoration:line-through">$90</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag" data-i18n="reservation.tag">Book Your Experience</span>
+      <h2 class="section-title" data-i18n="reservation.title">Reserve a Table</h2>
+      <div class="section-divider justify-content-center">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-ornament">✦</span>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-4 d-none d-lg-block" data-aos="fade-right">
+        <div class="res-deco">
+          <div class="res-deco-item">
+            <div class="res-deco-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="res-deco-label" data-i18n="contact.address">Address</div>
+              <div class="res-deco-value">12 Rue de la Médina, Fès</div>
+            </div>
+          </div>
+          <div class="res-deco-item">
+            <div class="res-deco-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="res-deco-label" data-i18n="contact.hours">Hours</div>
+              <div class="res-deco-value">7:00 AM – 11:00 PM</div>
+            </div>
+          </div>
+          <div class="res-deco-item">
+            <div class="res-deco-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <div class="res-deco-label" data-i18n="contact.phone">Phone</div>
+              <div class="res-deco-value">+212 535 123 456</div>
+            </div>
+          </div>
+          <div class="res-deco-item">
+            <div class="res-deco-icon"><i class="fas fa-users"></i></div>
+            <div>
+              <div class="res-deco-label" data-i18n="reservation.capacity">Capacity</div>
+              <div class="res-deco-value" data-i18n="reservation.capacity_val">Up to 80 guests</div>
+            </div>
+          </div>
+          <div class="res-deco-item">
+            <div class="res-deco-icon"><i class="fas fa-concierge-bell"></i></div>
+            <div>
+              <div class="res-deco-label" data-i18n="reservation.private">Private Dining</div>
+              <div class="res-deco-value" data-i18n="reservation.private_val">Available on request</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8" data-aos="fade-left" data-aos-delay="100">
+        <div class="reservation-form">
+          <form id="res-form" onsubmit="submitReservation(event)">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label-luxury" data-i18n="reservation.name">Full Name</label>
+                <input type="text" class="form-control-luxury" required placeholder="Your name">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-luxury" data-i18n="reservation.phone">Phone</label>
+                <input type="tel" class="form-control-luxury" required placeholder="+1 234 567 890">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-luxury" data-i18n="reservation.email">Email</label>
+                <input type="email" class="form-control-luxury" required placeholder="your@email.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-luxury" data-i18n="reservation.guests">Guests</label>
+                <select class="form-control-luxury" style="background-image:none">
+                  <option>1</option><option>2</option><option>3</option>
+                  <option>4</option><option>5</option><option>6+</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-luxury" data-i18n="reservation.date">Date</label>
+                <input type="date" class="form-control-luxury" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-luxury" data-i18n="reservation.time">Time</label>
+                <input type="time" class="form-control-luxury" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label-luxury" data-i18n="reservation.note">Special Requests</label>
+                <textarea class="form-control-luxury" rows="3" placeholder="Dietary requirements, occasion..."></textarea>
+              </div>
+              <div class="col-12 text-center mt-2">
+                <button type="submit" class="btn-primary-luxury" data-i18n="reservation.submit">Confirm Reservation</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag" data-i18n="gallery.tag">Visual Journey</span>
+      <h2 class="section-title" data-i18n="gallery.title">Our Gallery</h2>
+      <div class="section-divider justify-content-center">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-ornament">✦</span>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Gallery 1">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Gallery 2">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Gallery 3">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Gallery 4">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1587314168485-3236d6710814?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&q=80" alt="Gallery 5">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1519671282429-b44660ead0a7?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1519671282429-b44660ead0a7?w=500&q=80" alt="Gallery 6">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=500&q=80" alt="Gallery 7">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Gallery 8">
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag" data-i18n="testimonials.tag">Guest Voices</span>
+      <h2 class="section-title" data-i18n="testimonials.title">What Our Guests Say</h2>
+      <div class="section-divider justify-content-center">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-ornament">✦</span>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+    <div class="swiper testimonialSwiper" data-aos="fade-up" data-aos-delay="100">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/100?img=47" alt="Sophie">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"An absolutely divine experience. The ambiance transports you to a world of pure elegance. Every dish was a masterpiece."</p>
+            <div class="testimonial-name">Sophie Laurent</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/100?img=12" alt="James">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The best café experience in the city. The attention to detail, from the coffee to the décor, is extraordinary."</p>
+            <div class="testimonial-name">James Thornton</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/100?img=32" alt="Amina">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The Moroccan-French fusion is unlike anything I've tasted. A true celebration of culture and flavor."</p>
+            <div class="testimonial-name">Amina Benali</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/100?img=58" alt="Marco">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The tasting menu was a journey through exquisite flavors. The service was impeccable and warm."</p>
+            <div class="testimonial-name">Marco Ferretti</div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-nav">
+        <button class="swiper-btn-prev" id="swiper-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="swiper-pagination" style="position:relative;bottom:auto;width:auto"></div>
+        <button class="swiper-btn-next" id="swiper-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag" data-i18n="contact.tag">Find Us</span>
+      <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
+      <div class="section-divider justify-content-center">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-ornament">✦</span>
+        <div class="section-divider-line"></div>
+      </div>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="contact-info-label" data-i18n="contact.address">Address</div>
+            <div class="contact-info-value">12 Rue de la Médina, Fès, Morocco</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <div class="contact-info-label" data-i18n="contact.phone">Phone</div>
+            <div class="contact-info-value">+212 535 123 456</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="contact-info-label" data-i18n="contact.email">Email</div>
+            <div class="contact-info-value">hello@maisonelegante.ma</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <div class="contact-info-label" data-i18n="contact.hours">Opening Hours</div>
+            <table class="hours-table">
+              <tr><td data-i18n="contact.mon_fri">Mon – Fri</td><td>7:00 AM – 11:00 PM</td></tr>
+              <tr><td data-i18n="contact.sat">Saturday</td><td>8:00 AM – 12:00 AM</td></tr>
+              <tr><td data-i18n="contact.sun">Sunday</td><td>9:00 AM – 10:00 PM</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+        <div class="map-wrapper mb-4">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-4.9957%2C34.0355%2C-5.0057%2C34.0255&amp;layer=mapnik" allowfullscreen loading="lazy" title="Our Location"></iframe>
+        </div>
+        <form onsubmit="return false;">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label-luxury" data-i18n="contact.name">Name</label>
+              <input type="text" class="form-control-luxury" placeholder="Your name">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-luxury" data-i18n="contact.email">Email</label>
+              <input type="email" class="form-control-luxury" placeholder="your@email.com">
+            </div>
+            <div class="col-12">
+              <label class="form-label-luxury" data-i18n="contact.message">Message</label>
+              <textarea class="form-control-luxury" rows="4" placeholder="Your message..."></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-primary-luxury" data-i18n="contact.send">Send Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-logo-text">MAISON ÉLÉGANTE</div>
+        <p class="footer-desc" data-i18n="footer.desc">A sanctuary of flavor, elegance, and warmth. Where every visit is an experience to cherish.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <div class="footer-heading" data-i18n="footer.links">Quick Links</div>
+        <a href="#home" class="footer-link" data-i18n="nav.home">Home</a>
+        <a href="#about" class="footer-link" data-i18n="nav.about">About</a>
+        <a href="#menu" class="footer-link" data-i18n="nav.menu">Menu</a>
+        <a href="#gallery" class="footer-link" data-i18n="nav.gallery">Gallery</a>
+        <a href="#contact" class="footer-link" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div class="col-lg-2 col-6">
+        <div class="footer-heading" data-i18n="footer.services">Services</div>
+        <a href="#" class="footer-link" data-i18n="footer.dine_in">Dine In</a>
+        <a href="#" class="footer-link" data-i18n="footer.takeaway">Takeaway</a>
+        <a href="#" class="footer-link" data-i18n="footer.catering">Catering</a>
+        <a href="#" class="footer-link" data-i18n="footer.events">Private Events</a>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading" data-i18n="footer.newsletter">Newsletter</div>
+        <p class="footer-desc mb-3" style="font-size:0.85rem" data-i18n="footer.newsletter_text">Subscribe for exclusive offers and new menu updates.</p>
+        <div class="d-flex">
+          <input type="email" class="newsletter-input" placeholder="your@email.com">
+          <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <span>Maison Élégante</span>. All rights reserved. Crafted with ♥ for excellence.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script src="js/script.js"></script>
+</body>
+</html>
